@@ -47,6 +47,7 @@ public class HeaderBarController extends NodeController<HBox> {
   public ToggleButton modButton;
   public ToggleButton leaderboardsButton;
   public ToggleButton unitsButton;
+  public ToggleButton moderationReportButton;
   public ToggleGroup mainNavigation;
   public Pane leftMenuPane;
   public Pane rightMenuPane;
@@ -66,6 +67,7 @@ public class HeaderBarController extends NodeController<HBox> {
     navigationItemMap.put(modButton, NavigationItem.MOD);
     navigationItemMap.put(leaderboardsButton, NavigationItem.LEADERBOARD);
     navigationItemMap.put(unitsButton, NavigationItem.UNITS);
+    navigationItemMap.put(moderationReportButton, NavigationItem.MODERATION_REPORT);
 
     navigationItemMap.forEach(((toggleButton, navigationItem) -> toggleButtonMap.put(navigationItem, toggleButton)));
 

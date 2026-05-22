@@ -14,6 +14,7 @@ public enum NavigationItem {
   MOD("theme/vault/mod.fxml", "main.mods"),
   LEADERBOARD("theme/leaderboard/leaderboards.fxml", "main.leaderboards"),
   UNITS("theme/units.fxml", "main.units"),
+  MODERATION_REPORT("theme/reporting/report_dialog.fxml", "main.moderationReport"),
   TUTORIALS("theme/tutorial.fxml", "main.tutorials"),
   TOURNAMENTS("theme/tournaments/tournaments.fxml", "main.tournaments");
 

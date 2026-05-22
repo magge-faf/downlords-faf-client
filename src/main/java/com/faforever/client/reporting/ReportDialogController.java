@@ -105,6 +105,7 @@ public class ReportDialogController extends NodeController<Node> {
     statusColumn.setCellFactory(param -> new StringCell<>(status -> i18n.get(status.getI18nKey())));
 
     populateReportTable();
+    setAutoCompleteWithOnlinePlayers();
   }
 
   public void onReportButtonClicked() {

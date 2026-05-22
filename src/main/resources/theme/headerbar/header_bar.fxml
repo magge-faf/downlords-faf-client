@@ -42,6 +42,9 @@
                 <ToggleButton fx:id="unitsButton" minWidth="-Infinity" mnemonicParsing="false"
                               onAction="#onNavigateButtonClicked" styleClass="main-navigation-button"
                               text="%main.units" toggleGroup="$mainNavigation"/>
+                <ToggleButton fx:id="moderationReportButton" minWidth="-Infinity" mnemonicParsing="false"
+                              onAction="#onNavigateButtonClicked" styleClass="main-navigation-button"
+                              text="%main.moderationReport" toggleGroup="$mainNavigation"/>
             </children>
         </HBox>
         <MenuButton fx:id="navigationDropdown" minHeight="-Infinity" minWidth="-Infinity"/>
