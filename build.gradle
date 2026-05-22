@@ -197,14 +197,14 @@ tasks.register('buildInstall4jMediaFiles', Install4jTask) {
 }
 
 tasks.register('downloadIceAdapter', Download) {
-    group "native dependencies"
+    group = "native dependencies"
     src "https://github.com/FAForever/java-ice-adapter/releases/download/${iceAdapterVersion}/faf-ice-adapter-${iceAdapterVersion}-nojfx.jar"
     dest file("${buildDir}/resources/native/faf-ice-adapter.jar")
     onlyIfNewer true
 }
 
 tasks.register('downloadUnixUid', Download) {
-    group "native dependencies"
+    group = "native dependencies"
     src "https://github.com/FAForever/uid/releases/download/v4.0.4/faf-uid"
     dest file("${buildDir}/resources/native/faf-uid")
     onlyIfNewer true
@@ -214,7 +214,7 @@ tasks.register('downloadUnixUid', Download) {
 }
 
 tasks.register('downloadWindowsUid', Download) {
-    group "native dependencies"
+    group = "native dependencies"
     src "https://github.com/FAForever/uid/releases/download/v4.0.4/faf-uid.exe"
     dest file("${buildDir}/resources/native/faf-uid.exe")
     onlyIfNewer true
@@ -222,7 +222,7 @@ tasks.register('downloadWindowsUid', Download) {
 
 tasks.register('downloadNativeDependencies') {
     dependsOn downloadUnixUid, downloadWindowsUid, downloadIceAdapter
-    group "native dependencies"
+    group = "native dependencies"
 }
 
 compileJava.dependsOn 'downloadNativeDependencies'
