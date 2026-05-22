@@ -29,7 +29,7 @@ idea {
 }
 
 // These are read from gradle.properties
-version "${version}"
+version = "${version}"
 project.ext.javafxPlatform = "${javafxPlatform}"
 project.ext.useJfxFromProperties = javafxPlatform != "unspecified"
 
@@ -236,8 +236,8 @@ tasks.register('sendCoverageToCodacy', JavaExec) {
 
 repositories {
     mavenCentral()
-    maven { url "https://jitpack.io" }
-    maven { url 'https://maven.ej-technologies.com/repository' }
+    maven { url = "https://jitpack.io" }
+    maven { url = 'https://maven.ej-technologies.com/repository' }
 }
 
 javafx {
