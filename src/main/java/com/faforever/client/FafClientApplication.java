@@ -13,6 +13,7 @@ import com.faforever.client.svg.SvgImageLoaderFactory;
 import com.faforever.client.theme.ThemeService;
 import com.faforever.client.theme.UiService;
 import com.faforever.client.ui.StageHolder;
+import io.netty.handler.ssl.SslClosedEngineException;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.text.Font;
@@ -21,6 +22,7 @@ import javafx.stage.WindowEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
+import reactor.core.publisher.Hooks;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -44,6 +46,11 @@ public class FafClientApplication extends Application {
   private ConfigurableApplicationContext applicationContext;
 
   public static void applicationMain(String[] args) {
+    Hooks.onErrorDropped(throwable -> {
+      if (!(throwable instanceof SslClosedEngineException)) {
+        log.warn("Dropped error", throwable);
+      }
+    });
     launch(args);
   }
 

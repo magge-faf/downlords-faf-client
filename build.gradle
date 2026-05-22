@@ -126,6 +126,8 @@ bootRun {
             "-XX:TieredStopAtLevel=1",
             // Needed for getting process handle via reflection
             "--add-opens=java.base/java.lang=ALL-UNNAMED",
+            // Suppress JavaFX native access warnings (unnamed module loads native libs via System::load)
+            "--enable-native-access=ALL-UNNAMED",
     ]
     if (OperatingSystem.current().isMacOsX()) {
         // Fix HeadlessException in install4j's StartupNotification (FileOpeningHandler)
