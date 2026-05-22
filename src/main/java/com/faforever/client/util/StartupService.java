@@ -65,13 +65,21 @@ public class StartupService {
   }
 
   private void checkOneDrive() {
+    if (!generalPrefs.isShowOneDriveWarning()) {
+      return;
+    }
+
     if (!forgedAlliancePrefs.getVaultBaseDirectory().toString().contains("OneDrive")) {
       return;
     }
 
     fxApplicationThreadExecutor.executeAndWait(() -> {
-      Alert alert = new Alert(AlertType.WARNING, "Maps and Mods path detected to be in One Drive. One Drive can cause issues during the game as it has a lock on the files  during synchronization. It is advised that you change your maps and mods path in the client settings", ButtonType.OK);
-      alert.showAndWait();
+      Alert alert = new Alert(AlertType.WARNING, "Maps and Mods path detected to be in One Drive. One Drive can cause issues during the game as it has a lock on the files  during synchronization. It is advised that you change your maps and mods path in the client settings",
+          new ButtonType(i18n.get("ignoreWarning"), ButtonData.CANCEL_CLOSE),
+          new ButtonType(i18n.get("close"), ButtonData.OK_DONE));
+      alert.showAndWait()
+          .filter(button -> button.getButtonData() == ButtonData.CANCEL_CLOSE)
+          .ifPresent(button -> generalPrefs.setShowOneDriveWarning(false));
     });
   }
 

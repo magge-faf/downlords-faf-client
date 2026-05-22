@@ -8,6 +8,7 @@ public class GeneralPrefs {
 
   private final BooleanProperty disableSteamStart = new SimpleBooleanProperty(false);
   private final BooleanProperty showCyrillicWarning = new SimpleBooleanProperty(true);
+  private final BooleanProperty showOneDriveWarning = new SimpleBooleanProperty(true);
 
   public boolean getDisableSteamStart() {
     return disableSteamStart.get();
@@ -31,5 +32,17 @@ public class GeneralPrefs {
 
   public void setShowCyrillicWarning(boolean showCyrillicWarning) {
     this.showCyrillicWarning.set(showCyrillicWarning);
+  }
+
+  public boolean isShowOneDriveWarning() {
+    return showOneDriveWarning.get();
+  }
+
+  public BooleanProperty showOneDriveWarningProperty() {
+    return showOneDriveWarning;
+  }
+
+  public void setShowOneDriveWarning(boolean showOneDriveWarning) {
+    this.showOneDriveWarning.set(showOneDriveWarning);
   }
 }
